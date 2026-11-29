@@ -2500,12 +2500,11 @@
           })
         });
 
-        if (response.ok) {
-          form.reset();
-          if (success) success.classList.remove('hidden');
-        } else {
-          throw new Error('Submission failed');
-        }
+        if (!response.ok) throw new Error('Submission failed');
+        form.reset();
+        if (success) success.classList.remove('hidden');
+        return;
+      } catch (err) {
         // Fallback gracefully to mailto so visitor inquiry is never lost
         const mailBody = `Name: ${name}\nOrganisation: ${org}\nEmail: ${email}\n\n${message}`;
         window.location.href = `mailto:hello@webuildforgood.com?subject=${encodeURIComponent('Inquiry from ' + (name || 'Visitor'))}&body=${encodeURIComponent(mailBody)}`;
