@@ -1,0 +1,14 @@
+.git
+.github
+.vercel
+node_modules
+tailwind
+wrangler.jsonc
+.assetsignore
+.gitignore
+.prettierrc
+.prettierignore
+*.md
+vercel.json
+scripts
+tests
