@@ -8,7 +8,7 @@
   var GA4_MEASUREMENT_ID = 'G-0Q9K6FMX89';
   var CONSENT_KEY = 'da_analytics_consent_v1';
   var CONSENT_MAX_AGE_MS = 13 * 30 * 24 * 60 * 60 * 1000;
-  var PRODUCTION_HOSTS = ['drlizlondon.github.io'];
+  var PRODUCTION_HOSTS = ['webuildforgood.com', 'drlizlondon.github.io'];
 
   if (PRODUCTION_HOSTS.indexOf(window.location.hostname) === -1) return;
 
