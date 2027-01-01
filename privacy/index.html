@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy | We Build For Good</title>
+  <meta name="description" content="How We Build For Good uses the details you send us, and your choice about analytics.">
+  <link rel="canonical" href="https://webuildforgood.com/privacy/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <!-- Privacy-First Consent Gate & Google Analytics 4 (Zero tracking before explicit opt-in) -->
+  <script>
+    window.GA_MEASUREMENT_ID = 'G-KPX3RQ80V1';
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+
+    function initAnalytics() {
+      if (window.__gaInitialized) return;
+      window.__gaInitialized = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.GA_MEASUREMENT_ID;
+      document.head.appendChild(script);
+
+      gtag('js', new Date());
+      gtag('config', window.GA_MEASUREMENT_ID, {
+        anonymize_ip: true,
+        cookie_flags: 'SameSite=None;Secure'
+      });
+    }
+
+    // Auto-init only if user has previously granted consent
+    if (localStorage.getItem('wb4g_consent') === 'granted') {
+      initAnalytics();
+    }
+
+    function acceptConsent() {
+      localStorage.setItem('wb4g_consent', 'granted');
+      initAnalytics();
+      const banner = document.getElementById('consent-banner');
+      if (banner) {
+        banner.style.display = 'none';
+      }
+      trackEvent('consent_choice', { choice: 'granted' });
+    }
+
+    function declineConsent() {
+      localStorage.setItem('wb4g_consent', 'denied');
+      const banner = document.getElementById('consent-banner');
+      if (banner) {
+        banner.style.display = 'none';
+      }
+    }
+
+    function openConsentSettings() {
+      const banner = document.getElementById('consent-banner');
+      if (banner) {
+        banner.style.display = 'block';
+      }
+    }
+
+    function trackEvent(eventName, eventParams) {
+      if (localStorage.getItem('wb4g_consent') === 'granted' && typeof gtag === 'function') {
+        gtag('event', eventName, eventParams || {});
+      }
+    }
+
+    window.acceptConsent = acceptConsent;
+    window.declineConsent = declineConsent;
+    window.openConsentSettings = openConsentSettings;
+    window.trackEvent = trackEvent;
+  </script>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <style>
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: -0.02em; background: #FFFFFF; color: #111215; }
+    .font-mono-code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0; }
+    main a { overflow-wrap: anywhere; }
+  </style>
+  <link rel="stylesheet" href="/assets/tailwind.css">
+  <noscript><style>#privacy-preferences { display: none; }</style></noscript>
+</head>
+<body class="antialiased">
+  <header class="border-b border-black/[0.06]">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black" aria-label="We Build For Good Home">
+        <span class="w-2.5 h-2.5 rounded-full bg-black"></span>
+        <span class="font-bold tracking-tight text-xs uppercase font-mono-code">We Build For Good</span>
+      </a>
+      <a href="/" class="text-xs font-semibold text-[#555962] hover:text-black underline underline-offset-4 py-3">Home</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
+    <h1 class="font-bold tracking-tight text-3xl sm:text-5xl leading-[1.1] mb-4">Privacy</h1>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">We Build For Good is run by AlaroBer Ltd, trading as We Build For Good, which is responsible for your personal data. Contact us at <a href="mailto:hello@webuildforgood.com" class="inline-block py-1 underline underline-offset-4 hover:text-black">hello@webuildforgood.com</a>.</p>
+
+    <h2 class="font-bold tracking-tight text-xl mt-10 mb-2">When you send us a message</h2>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">The form takes your name, email address and message, and your organisation if you add it. We also record the date, the time and the country you sent it from.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">We use these details to read and answer your message.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">The form stores your message for 90 days, then deletes it. It also emails us a copy. The 90 days does not apply to that emailed copy.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">If the form cannot send, it tries to open your own email app with your message filled in. You choose whether to send it.</p>
+
+    <h2 class="font-bold tracking-tight text-xl mt-10 mb-2">Stopping spam</h2>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">To limit repeat messages, we scramble your internet (IP) address into a code and count messages against it. The code is deleted within about two hours. We do not save your actual IP address with your message.</p>
+
+    <h2 class="font-bold tracking-tight text-xl mt-10 mb-2">Who handles your details</h2>
+    <p class="text-[#555962] text-base leading-relaxed mb-3"><strong>Cloudflare</strong> hosts this website, runs the form and stores messages.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3"><strong>Resend</strong> sends us the emailed copy.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3"><strong>Microsoft</strong> runs our email.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3"><strong>Google</strong> provides Google Analytics, only if you press Accept.</p>
+
+    <h2 class="font-bold tracking-tight text-xl mt-10 mb-2">Analytics and your choice</h2>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">Google Analytics stays off until you press Accept. It then uses cookies to measure how the site is used. Your choice is saved in your browser, and also covers FRCEM100. Departure Alarm asks you separately.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">To change your choice, press Privacy Preferences below. If you switch to Decline, reload the page to stop Google Analytics. Cookies it has already set may stay until you clear them.</p>
+
+    <h2 class="font-bold tracking-tight text-xl mt-10 mb-2">Your rights</h2>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">You can ask for a copy of your details, or ask us to correct or delete them. Email us at the address above.</p>
+    <p class="text-[#555962] text-base leading-relaxed mb-3">You can also complain to the Information Commissioner’s Office, the UK’s data protection regulator:<br><a href="https://ico.org.uk/make-a-complaint/" class="inline-block py-1 underline underline-offset-4 hover:text-black" rel="noopener noreferrer">ico.org.uk/make-a-complaint</a></p>
+  </main>
+
+  <footer class="max-w-3xl mx-auto px-5 sm:px-8 py-8 border-t border-black/[0.06] text-xs text-[#555962] flex flex-wrap items-center gap-x-6 gap-y-2">
+    <span>We Build For Good</span>
+    <a href="/" class="inline-block py-1 underline underline-offset-4 hover:text-black">Home</a>
+    <button type="button" id="privacy-preferences" onclick="openConsentSettings()" class="inline-block py-1 underline underline-offset-4 hover:text-black decoration-dotted cursor-pointer">Privacy Preferences</button>
+    <a href="mailto:hello@webuildforgood.com" class="inline-block py-1 underline underline-offset-4 hover:text-black">hello@webuildforgood.com</a>
+    <p class="w-full text-[#555962] leading-relaxed">We Build For Good is a trading name of AlaroBer Ltd, registered in England and Wales, company number 17661247. Registered office: 195 Wood Street, London, E17 3NU.</p>
+  </footer>
+
+  <!-- Consent Gate Privacy Banner -->
+  <aside id="consent-banner" aria-label="Privacy settings" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-50 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-black/10 shadow-2xl transition-all duration-300" style="display: none;">
+    <div class="flex items-start gap-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 mt-1.5 shrink-0 animate-pulse"></div>
+      <div class="flex-1">
+        <div class="text-xs font-bold text-[#111215] uppercase tracking-wider font-mono-code mb-1">Privacy &amp; Analytics</div>
+        <p class="text-xs text-[#555962] leading-relaxed mb-3 font-sans">
+          We use privacy-first analytics to understand how our open-source tools and studio products are used. Zero tracking requests fire without your consent.
+        </p>
+        <div class="flex items-center gap-2 font-mono-code">
+          <button type="button" onclick="acceptConsent()" class="px-3.5 py-1.5 rounded-full bg-[#111215] hover:bg-black text-white text-xs font-semibold transition-all shadow-sm active:scale-95 cursor-pointer">
+            Accept
+          </button>
+          <button type="button" onclick="declineConsent()" class="px-3.5 py-1.5 rounded-full bg-black/5 hover:bg-black/10 text-[#555962] text-xs font-semibold transition-all active:scale-95 cursor-pointer">
+            Decline
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Reveal banner only if no consent decision is recorded
+    (function() {
+      if (!localStorage.getItem('wb4g_consent')) {
+        const banner = document.getElementById('consent-banner');
+        if (banner) banner.style.display = 'block';
+      }
+    })();
+  </script>
+</body>
+</html>
