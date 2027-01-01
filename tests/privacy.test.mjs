@@ -15,6 +15,7 @@ test('names the responsible company', () => {
 
 test('says how long a stored message is kept', () => {
   assert.match(text, /stores your message for 90 days/);
+  assert.match(text, /emails us a copy, which we delete within 12 months/);
 });
 
 test('footer links to the privacy page', () => {
