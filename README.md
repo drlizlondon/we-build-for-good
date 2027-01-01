@@ -2,7 +2,7 @@
 
 > *"We build with AI, for ourselves and for others."*
 
-Official digital flagship and public thesis of **We Build For Good Limited**, London.
+Official digital flagship and public thesis of **We Build For Good** (a trading name of AlaroBer Ltd), London.
 
 - **Primary Domain**: [webuildforgood.com](https://webuildforgood.com)
 - **Secondary Domain**: [webuildforgood.co.uk](https://webuildforgood.co.uk) (301 redirect)
